@@ -3,13 +3,13 @@
     "contentVersion": "1.0.0.0",
     "parameters": {
         "location01": {
-            "value": "eastus"
+            "value": "eastus2"
         },
         "location02": {
-            "value": "westeurope"
+            "value": "westus3"
         },
         "location03": {
-            "value": "southeastasia"
+            "value": "southcentralus"
         },
         "virtualNetworks_ResearchVnet_name": {
             "value": "ResearchVnet"
