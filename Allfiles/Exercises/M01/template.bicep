@@ -4,7 +4,7 @@ param virtualNetworks_ManufacturingVnet_name string = 'ManufacturingVnet'
 
 resource virtualNetworks_CoreServicesVnet_name_resource 'Microsoft.Network/virtualNetworks@2020-11-01' = {
   name: virtualNetworks_CoreServicesVnet_name
-  location: 'eastus'
+  location: 'eastus2'
   properties: {
     addressSpace: {
       addressPrefixes: [
@@ -59,7 +59,7 @@ resource virtualNetworks_CoreServicesVnet_name_resource 'Microsoft.Network/virtu
 
 resource virtualNetworks_ManufacturingVnet_name_resource 'Microsoft.Network/virtualNetworks@2020-11-01' = {
   name: virtualNetworks_ManufacturingVnet_name
-  location: 'westeurope'
+  location: 'westus2'
   properties: {
     addressSpace: {
       addressPrefixes: [
@@ -111,7 +111,7 @@ resource virtualNetworks_ManufacturingVnet_name_resource 'Microsoft.Network/virt
 
 resource virtualNetworks_ResearchVnet_name_resource 'Microsoft.Network/virtualNetworks@2020-11-01' = {
   name: virtualNetworks_ResearchVnet_name
-  location: 'southeastasia'
+  location: 'southcentralus'
   properties: {
     addressSpace: {
       addressPrefixes: [

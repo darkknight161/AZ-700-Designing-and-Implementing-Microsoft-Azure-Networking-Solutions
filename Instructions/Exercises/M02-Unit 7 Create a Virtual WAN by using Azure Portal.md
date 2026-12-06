@@ -92,7 +92,7 @@ A hub contains gateways for site-to-site, ExpressRoute, or point-to-site functio
    ```powershell
    $existingVnet = Get-AzVirtualNetwork -Name "ResearchVnet" -ResourceGroupName "ContosoResourceGroup" -ErrorAction SilentlyContinue
    if (-not $existingVnet) {
-      New-AzVirtualNetwork -Name "ResearchVnet" -ResourceGroupName "ContosoResourceGroup" -Location "southeastasia" -AddressPrefix "10.40.0.0/16"
+      New-AzVirtualNetwork -Name "ResearchVnet" -ResourceGroupName "ContosoResourceGroup" -Location "southcentralus" -AddressPrefix "10.40.0.0/16"
    }
    ```
 

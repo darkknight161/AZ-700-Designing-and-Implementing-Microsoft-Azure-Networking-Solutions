@@ -23,7 +23,7 @@ In this exercise you will configure a virtual network gateway to connect the Con
 If a deployment fails due to regional capacity or quota limits, use these guidelines:
 
 + Keep the lab defaults whenever possible.
-+ If **East US** is unavailable, use a nearby backup region (for example, **East US 2**, **Central US**, or **South Central US**) for the affected CoreServices resources.
++ **CoreServicesVnet** uses **East US 2**. If your subscription cannot deploy there, choose another allowed North American region and keep the VNet, gateway, and dependent resources in matching regions.
 + Keep each virtual network gateway in the same region as its virtual network.
 + Keep paired resources aligned in the same region (VNet, VPN gateway, public IP, and VM).
 + If gateway SKU capacity is unavailable, first try another supported region before changing lab-required settings.
@@ -62,7 +62,7 @@ In this exercise, you:
    ```powershell
    $RGName = "ContosoResourceGroup"
    #create resource group if it doesnt exist
-   New-AzResourceGroup -Name $RGName -Location "eastus"
+   New-AzResourceGroup -Name $RGName -Location "eastus2"
    New-AzResourceGroupDeployment -ResourceGroupName $RGName -TemplateFile azuredeploy.json -TemplateParameterFile azuredeploy.parameters.json
    ```
 1. In the portal, you can verify three virtual networks were created.
@@ -84,7 +84,7 @@ In this exercise, you:
    ```
 
    > [!NOTE]
-   > The template provides three current VM sizes. Use **Standard_D2s_v5** first. If the deployment fails because the size is unavailable or Azure lacks capacity, update the **vmSize** value in **CoreServicesVMazuredeploy.parameters.json** to **Standard_D2s_v6**, and repeat the deployment in the same resource group. If that deployment fails for the same reason, set **vmSize** to **Standard_D2s_v7**, and retry. Azure Resource Manager deployments are incremental, so don't delete the resource group before retrying. Delete and recreate it only if a failed deployment left partial resources that cause naming or configuration conflicts. If you delete the resource group, restart this exercise at **Task 1: Create CoreServicesVnet and ManufacturingVnet** to rebuild the prerequisite resources.
+   > The template provides three current VM sizes. Use **Standard_D2alds_v7** first. If the deployment fails because the size is unavailable or Azure lacks capacity, update the **vmSize** value in **CoreServicesVMazuredeploy.parameters.json** to **Standard_D2s_v6**, and repeat the deployment in the same resource group. If that deployment fails for the same reason, set **vmSize** to **Standard_D2s_v7**, and retry. Azure Resource Manager deployments are incremental, so don't delete the resource group before retrying. Delete and recreate it only if a failed deployment left partial resources that cause naming or configuration conflicts. If you delete the resource group, restart this exercise at **Task 1: Create CoreServicesVnet and ManufacturingVnet** to rebuild the prerequisite resources.
   
 1. When the deployment is complete, go to the Azure portal home page, and then select **Virtual Machines**.
 
@@ -109,7 +109,7 @@ In this exercise, you:
    ```
 
    > [!NOTE]
-   > The template provides three current VM sizes. Use **Standard_D2s_v5** first. If the deployment fails because the size is unavailable or Azure lacks capacity, update the **vmSize** value in **ManufacturingVMazuredeploy.parameters.json** to **Standard_D2s_v6**, and repeat the deployment in the same resource group. If that deployment fails for the same reason, set **vmSize** to **Standard_D2s_v7**, and retry. Azure Resource Manager deployments are incremental, so don't delete the resource group before retrying. Delete and recreate it only if a failed deployment left partial resources that cause naming or configuration conflicts. If you delete the resource group, restart this exercise at **Task 1: Create CoreServicesVnet and ManufacturingVnet** to rebuild the prerequisite resources.
+   > The template provides three current VM sizes. Use **Standard_D2alds_v7** first. If the deployment fails because the size is unavailable or Azure lacks capacity, update the **vmSize** value in **ManufacturingVMazuredeploy.parameters.json** to **Standard_D2s_v6**, and repeat the deployment in the same resource group. If that deployment fails for the same reason, set **vmSize** to **Standard_D2s_v7**, and retry. Azure Resource Manager deployments are incremental, so don't delete the resource group before retrying. Delete and recreate it only if a failed deployment left partial resources that cause naming or configuration conflicts. If you delete the resource group, restart this exercise at **Task 1: Create CoreServicesVnet and ManufacturingVnet** to rebuild the prerequisite resources.
   
 1. When the deployment is complete, go to the Azure portal home page, and then select **Virtual Machines**.
 
@@ -180,7 +180,7 @@ In this exercise, you:
    | Basics          | Project Details   | Subscription                                | No changes required          |
    |                 |                   | ResourceGroup                               | ContosoResourceGroup         |
    |                 | Instance Details  | Name                                        | CoreServicesVnetGateway      |
-   |                 |                   | Region                                      | East US                      |
+   |                 |                   | Region                                      | East US 2                    |
    |                 |                   | Gateway type                                | VPN                          |
    |                 |                   | SKU                                         | VpnGw1AZ                       |
    |                 |                   | Generation                                  | Generation1                  |
@@ -229,7 +229,7 @@ In this exercise, you:
    | Basics          | Project Details   | Subscription                                | No changes required          |
    |                 |                   | ResourceGroup                               | ContosoResourceGroup         |
    |                 | Instance Details  | Name                                        | ManufacturingVnetGateway     |
-   |                 |                   | Region                                      | West Europe                  |
+   |                 |                   | Region                                      | West US 2                    |
    |                 |                   | Gateway type                                | VPN                          |
    |                 |                   | SKU                                         | VpnGw1AZ                     |
    |                 |                   | Generation                                  | Generation1                  |
@@ -263,7 +263,7 @@ In this exercise, you:
    | ------------------------------ | --------------------------------- |
    | Name                           | CoreServicesGW-to-ManufacturingGW |
    | Connection type                | VNet-to-VNet                      |
-   | Region                         | East US                           |
+   | Region                         | East US 2                         |
    | First virtual network gateway  | CoreServicesVnetGateway           |
    | Second virtual network gateway | ManufacturingVnetGateway          |
    | Shared key (PSK)               | abc123                            |
@@ -292,7 +292,7 @@ In this exercise, you:
    | ------------------------------ | --------------------------------- |
    | Name                           | ManufacturingGW-to-CoreServicesGW |
    | Connection type                | VNet-to-VNet                      |
-   | Location                       | West Europe                      |
+   | Location                       | West US 2                        |
    | First virtual network gateway  | ManufacturingVnetGateway          |
    | Second virtual network gateway | CoreServicesVnetGateway           |
    | Shared key (PSK)               | abc123                            |

@@ -1,7 +1,7 @@
 //This template creates three VNets, and their associated subnets.
-param location01 string = 'eastus'
-param location02 string = 'westeurope'
-param location03 string = 'southeastasia'
+param location01 string = 'eastus2'
+param location02 string = 'westus2'
+param location03 string = 'southcentralus'
 
 param virtualNetworks_ResearchVnet_name string = 'ResearchVnet'
 param virtualNetworks_CoreServicesVnet_name string = 'CoreServicesVnet'

@@ -16,7 +16,7 @@
             "value": "BackendVM2-nic"
         },
         "vmSize": {
-            "value": "Standard_D2s_v5"
+            "value": "Standard_D2alds_v7"
         },
         "adminUsername": {
             "value": "TestUser"

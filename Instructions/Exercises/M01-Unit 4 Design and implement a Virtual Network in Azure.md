@@ -17,34 +17,34 @@ Exercise:
 
 Consider the fictional organization Contoso Ltd, which is in the process of migrating infrastructure and applications to Azure. In your role as network engineer, you must plan and implement three virtual networks and subnets to support resources in those virtual networks.
 
-The **CoreServicesVnet** virtual network is deployed in the **East US** region. This virtual network will have the largest number of resources. It will have connectivity to on-premises networks through a VPN connection. This network will have web services, databases, and other systems that are key to the operations of the business. Shared services, such as domain controllers and DNS also will be located here. A large amount of growth is anticipated, so a large address space is necessary for this virtual network.
+The **CoreServicesVnet** virtual network is deployed in the **East US 2** region. This virtual network will have the largest number of resources. It will have connectivity to on-premises networks through a VPN connection. This network will have web services, databases, and other systems that are key to the operations of the business. Shared services, such as domain controllers and DNS also will be located here. A large amount of growth is anticipated, so a large address space is necessary for this virtual network.
 
-The **ManufacturingVnet** virtual network is deployed in the **West Europe** region, near the location of your organization's manufacturing facilities. This virtual network will contain systems for the operations of the manufacturing facilities. The organization is anticipating a large number of internal connected devices for their systems to retrieve data from, such as temperature, and will need an IP address space that it can expand into.
+The **ManufacturingVnet** virtual network is deployed in the **West US 2** region, near the location of your organization's manufacturing facilities. This virtual network will contain systems for the operations of the manufacturing facilities. The organization is anticipating a large number of internal connected devices for their systems to retrieve data from, such as temperature, and will need an IP address space that it can expand into.
 
-The **ResearchVnet** virtual network is deployed in the **Southeast Asia** region, near the location of the organization's research and development team. The research and development team uses this virtual network. The team has a small, stable set of resources that is not expected to grow. The team needs a small number of IP addresses for a few virtual machines for their work.
+The **ResearchVnet** virtual network is deployed in the **South Central US** region, near the location of the organization's research and development team. The research and development team uses this virtual network. The team has a small, stable set of resources that is not expected to grow. The team needs a small number of IP addresses for a few virtual machines for their work.
 
 ![Network layout for Contoso.
 On-premises 10.10.0.0/16
-ResearchVNet Southeast Asia 10.40.40.0/24
-CoreServicesVNet East US 10.20.0.0/16
-ManufacturingVNet West Europe 10.30.0.0/16
+ResearchVNet South Central US 10.40.40.0/24
+CoreServicesVNet East US 2 10.20.0.0/16
+ManufacturingVNet West US 2 10.30.0.0/16
 ](../media/design-implement-vnet-peering.png)
 
 You will create the following resources:
 
 | **Virtual Network** | **Region**     | **Virtual network address space** | **Subnet**                | **Subnet**    |
 | ------------------- | -------------- | --------------------------------- | ------------------------- | ------------- |
-| CoreServicesVnet    | East US        | 10.20.0.0/16                      |                           |               |
+| CoreServicesVnet    | East US 2      | 10.20.0.0/16                      |                           |               |
 |                     |                |                                   | GatewaySubnet             | 10.20.0.0/27  |
 |                     |                |                                   | SharedServicesSubnet      | 10.20.10.0/24 |
 |                     |                |                                   | DatabaseSubnet            | 10.20.20.0/24 |
 |                     |                |                                   | PublicWebServiceSubnet    | 10.20.30.0/24 |
-| ManufacturingVnet   | West Europe    | 10.30.0.0/16                      |                           |               |
+| ManufacturingVnet   | West US 2      | 10.30.0.0/16                      |                           |               |
 |                     |                |                                   | ManufacturingSystemSubnet | 10.30.10.0/24 |
 |                     |                |                                   | SensorSubnet1             | 10.30.20.0/24 |
 |                     |                |                                   | SensorSubnet2             | 10.30.21.0/24 |
 |                     |                |                                   | SensorSubnet3             | 10.30.22.0/24 |
-| ResearchVnet        | Southeast Asia | 10.40.0.0/16                      |                           |               |
+| ResearchVnet        | South Central US | 10.40.0.0/16                    |                           |               |
 |                     |                |                                   | ResearchSystemSubnet      | 10.40.0.0/24  |
 
 These virtual networks and subnets are structured in a way that accommodates existing resources yet allows for projected growth. Let's create these virtual networks and subnets to lay the foundation for our networking infrastructure.
@@ -74,7 +74,7 @@ In this exercise, you will:
    | **Tab**         | **Option**                                 | **Value**            |
    | --------------- | ------------------------------------------ | -------------------- |
    | Basics          | Resource group                             | ContosoResourceGroup |
-   |                 | Region                                     | (US) East US         |
+   |                 | Region                                     | (US) East US 2       |
    | Tags            | No changes required                        |                      |
    | Review + create | Review your settings and select **Create** |                      |
 
@@ -93,7 +93,7 @@ In this exercise, you will:
    | ------------ | ------------------ | -------------------- |
    | Basics       | Resource Group     | ContosoResourceGroup |
    |              | Name               | CoreServicesVnet     |
-   |              | Region             | (US) East US         |
+   |              | Region             | (US) East US 2       |
    | Address Space | IPv4 address space | 10.20.0.0/16         |
 
 1. Use the information in the following table to create the CoreServicesVnet subnets.
@@ -124,7 +124,7 @@ In this exercise, you will:
    | ------------ | ------------------ | -------------------- |
    | Basics       | Resource Group     | ContosoResourceGroup |
    |              | Name               | ManufacturingVnet    |
-   |              | Region             | (Europe) West Europe |
+   |              | Region             | (US) West US 2       |
    | Address Space | IPv4 address space | 10.30.0.0/16         |
 
    | **Subnet**                | **Option**           | **Value**                 |
@@ -144,7 +144,7 @@ In this exercise, you will:
    | ------------ | ------------------ | -------------------- |
    | Basics       | Resource Group     | ContosoResourceGroup |
    |              | Name               | ResearchVnet         |
-   |              | Region             | Southeast Asia       |
+   |              | Region             | (US) South Central US |
    | Address Space| IPv4 address space | 10.40.0.0/16         |
 
    | **Subnet**           | **Option**           | **Value**            |
@@ -172,8 +172,8 @@ In this exercise, you will:
 
 Copilot can assist you in learning how to use the Azure scripting tools. Copilot can also assist in areas not covered in the lab or where you need more information. Open an Edge browser and choose Copilot (top right) or navigate to *copilot.microsoft.com*. Take a few minutes to try these prompts.
 + Can you provide an example of how the 10.30.0.0/16 IP address is used in a real-world scenario?
-+ What is the Azure PowerShell command to create a virtual network called CoreServicesVnet in the East (US) region. The virtual network should use the 10.20.0.0/16 IP address space.
-+ What is the Azure CLI command to create a virtual network called ManufacturingVnet in the West Europe region. The virtual network should use the 10.30.0.0/16 IP address space.
++ What is the Azure PowerShell command to create a virtual network called CoreServicesVnet in the East US 2 region. The virtual network should use the 10.20.0.0/16 IP address space.
++ What is the Azure CLI command to create a virtual network called ManufacturingVnet in the West US 2 region. The virtual network should use the 10.30.0.0/16 IP address space.
 
 ## Learn more with self-paced training
 

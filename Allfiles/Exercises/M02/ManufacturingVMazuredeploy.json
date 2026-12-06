@@ -17,9 +17,9 @@
       },
       "vmSize": {
         "type": "string",
-                "defaultValue": "Standard_D2s_v5",
+                "defaultValue": "Standard_D2alds_v7",
                 "allowedValues": [
-                    "Standard_D2s_v5",
+                    "Standard_D2alds_v7",
                     "Standard_D2s_v6",
                     "Standard_D2s_v7"
                 ],
@@ -48,7 +48,7 @@
     "subnetRef": "[resourceId('Microsoft.Network/virtualNetworks/subnets', variables('virtualNetworkName'), variables('subnetName'))]",
     "computeApiVersion": "2018-06-01",
     "networkApiVersion": "2018-08-01",
-    "location": "westeurope"
+    "location": "westus2"
   },
     "resources": [
         {

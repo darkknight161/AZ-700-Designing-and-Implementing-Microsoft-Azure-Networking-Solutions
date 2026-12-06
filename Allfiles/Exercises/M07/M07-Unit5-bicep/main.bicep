@@ -1,6 +1,6 @@
 //This bicep template creates a virtual network with 2 subnets and 2 virtual machines
 
-param location string = 'eastus'
+param location string = 'eastus2'
 
 @description('description')
 param vmName1 string
@@ -15,12 +15,12 @@ param vmName2 string
 param nicName2 string
 
 @allowed([
-  'Standard_D2s_v5'
+  'Standard_D2alds_v7'
   'Standard_D2s_v6'
   'Standard_D2s_v7'
 ])
 @description('Virtual machine size')
-param vmSize string = 'Standard_D2s_v5'
+param vmSize string = 'Standard_D2alds_v7'
 
 @description('Admin username')
 param adminUsername string

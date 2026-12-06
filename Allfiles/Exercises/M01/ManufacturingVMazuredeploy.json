@@ -19,10 +19,9 @@
         "type": "string",
                 "defaultValue": "Standard_D2alds_v7",
                 "allowedValues": [
-                    "Standard_D2s_v5",
+                    "Standard_D2alds_v7",
                     "Standard_D2s_v6",
-                    "Standard_D2s_v7",
-                    "Standard_D2alds_v7"
+                    "Standard_D2s_v7"
                 ],
         "metadata": {
                     "description": "Select a VM size available in the deployment region."

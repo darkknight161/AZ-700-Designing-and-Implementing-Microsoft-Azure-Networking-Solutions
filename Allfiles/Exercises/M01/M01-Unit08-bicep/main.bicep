@@ -3,7 +3,7 @@
 //Task 1: Creates a Virtual Machine to test the configuration
 //Task 4: Creates VNet peerings between CoreServicesVnet and ManufacturingVnet
 
-param location string = 'westeurope'
+param location string = 'westus2'
 
 @description('description')
 param vmName1 string
@@ -12,12 +12,12 @@ param vmName1 string
 param nicName1 string
 
 @allowed([
-  'Standard_D2s_v5'
+  'Standard_D2alds_v7'
   'Standard_D2s_v6'
   'Standard_D2s_v7'
 ])
 @description('Virtual machine size')
-param vmSize string = 'Standard_D2s_v5'
+param vmSize string = 'Standard_D2alds_v7'
 
 @description('Admin username')
 param adminUsername string

@@ -21,7 +21,7 @@
             "type": "Microsoft.Network/virtualNetworks",
             "apiVersion": "2020-11-01",
             "name": "[parameters('virtualNetworks_CoreServicesVnet_name')]",
-            "location": "eastus",
+            "location": "eastus2",
             "properties": {
                 "addressSpace": {
                     "addressPrefixes": [
@@ -77,7 +77,7 @@
             "type": "Microsoft.Network/virtualNetworks",
             "apiVersion": "2020-11-01",
             "name": "[parameters('virtualNetworks_ManufacturingVnet_name')]",
-            "location": "westeurope",
+            "location": "westus2",
             "properties": {
                 "addressSpace": {
                     "addressPrefixes": [
@@ -130,7 +130,7 @@
             "type": "Microsoft.Network/virtualNetworks",
             "apiVersion": "2020-11-01",
             "name": "[parameters('virtualNetworks_ResearchVnet_name')]",
-            "location": "southeastasia",
+            "location": "southcentralus",
             "properties": {
                 "addressSpace": {
                     "addressPrefixes": [

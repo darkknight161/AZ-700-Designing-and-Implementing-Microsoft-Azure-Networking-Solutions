@@ -4,7 +4,7 @@ param skuCapacity int = 1
 param appName string = 'WebAppContosoDR-'
 
 @description('First Azure Region')
-param location1 string = 'EastUS'
+param location1 string = 'eastus2'
 @description('Second Azure Region')
 param location2 string = 'WestUS'
 

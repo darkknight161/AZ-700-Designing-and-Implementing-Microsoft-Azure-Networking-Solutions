@@ -3,7 +3,7 @@ Deploy the following ARM templates to create the PremiumV2-tier Azure Web App ne
 ```
 $RGName = "CreatePrivateEndpointQS-rg"
 
-New-AzResourceGroup -Name $RGName -Location 'EastUS'
+New-AzResourceGroup -Name $RGName -Location 'eastus2'
 
 New-AzResourceGroupDeployment -ResourceGroupName $RGName -TemplateFile main.bicep -TemplateParameterFile azuredeploy.parameters.json
 ```

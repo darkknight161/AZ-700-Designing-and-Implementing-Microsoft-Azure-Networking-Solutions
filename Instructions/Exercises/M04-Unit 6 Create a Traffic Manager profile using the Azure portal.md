@@ -17,9 +17,9 @@ Exercise:
 
 In this exercise, you will create a Traffic Manager profile to deliver high availability for the fictional Contoso Ltd organization's web application.
 
-You create two instances of a web application deployed in two different regions (East US and West Europe). The East US region will act as a primary endpoint for Traffic Manager, and the West Europe region will act as a failover endpoint.
+You create two instances of a web application deployed in two different regions (East US 2 and West US 2). The East US 2 region will act as a primary endpoint for Traffic Manager, and the West US 2 region will act as a failover endpoint.
 
-You then create a Traffic Manager profile based on endpoint priority. This profile will direct user traffic to the primary site running the web application. Traffic Manager will continuously monitor the web application, and if the primary site in East US is unavailable, it will provide automatic failover to the backup site in West Europe.
+You then create a Traffic Manager profile based on endpoint priority. This profile will direct user traffic to the primary site running the web application. Traffic Manager will continuously monitor the web application, and if the primary site in East US 2 is unavailable, it will provide automatic failover to the backup site in West US 2.
 
 The diagram below approximately illustrates the environment you will be deploying in this exercise.
 
@@ -48,15 +48,15 @@ In this section, you will create two instances of a web application deployed in 
    | ---------------- | ------------------------------------------------------------ |
    | Subscription     | Select your subscription                                     |
    | Resource group   | Select **Create  new**  Name: **Contoso-RG-TM1**             |
-   | Name             | **ContosoWebAppEastUSxx** (where xx are your initials to make the name unique) |
+   | Name             | **ContosoWebAppEastUS2xx** (where xx are your initials to make the name unique) |
    | Publish          | **Code**                                                     |
    | Runtime stack    | **ASP.NET V4.8**                                             |
    | Operating system | **Windows**                                                  |
-   | Region           | **East US**                                                  |
-   | Windows Plan     | Select **Create  new**  Name: **ContosoAppServicePlanEastUS** |
+   | Region           | **East US 2**                                                |
+   | Windows Plan     | Select **Create  new**  Name: **ContosoAppServicePlanEastUS2** |
    | Pricing Plan     | **Premium V3 P1V3**  (Select another plan if this is unavailable)          |
 
-   >**Note:** If **East US** is unavailable due to quota, capacity, or policy constraints, select another available region in your subscription.
+   >**Note:** If **East US 2** is unavailable due to quota, capacity, or policy constraints, select another available North American region in your subscription.
     
 1. Select **Monitor + secure** tab.
 
@@ -73,9 +73,9 @@ In this section, you will create two instances of a web application deployed in 
    | **Setting**    | **Value**                                                    |
    | -------------- | ------------------------------------------------------------ |
    | Resource group | Select **Create  new**  Name: **Contoso-RG-TM2**             |
-   | Name           | **ContosoWebAppWestEuropexx** (where xx are your initials to make the name unique)  |
-   | Region         | **West Europe**                                              |
-   | Windows Plan   | Select **Create  new**  Name: **ContosoAppServicePlanWestEurope** |
+   | Name           | **ContosoWebAppWestUS2xx** (where xx are your initials to make the name unique)  |
+   | Region         | **West US 2**                                                |
+   | Windows Plan   | Select **Create  new**  Name: **ContosoAppServicePlanWestUS2** |
 
 1. On the Azure home page, select **All services**, in the left navigation menu, select **Web**, and then select **App Services**.
 
@@ -101,13 +101,13 @@ Now you will create a Traffic Manager profile that directs user traffic based on
    | Routing method          | **Priority**             |
    | Subscription            | Select your subscription |
    | Resource group          | **Contoso-RG-TM1**       |
-   | Resource group location | **East US**              |
+   | Resource group location | **East US 2**            |
 
 1. Select **Review + create** and then **Create**.
 
 ## Task 3: Add Traffic Manager endpoints
 
-In this section, you will add the website in the East US as the primary endpoint to route all the user traffic. You will then add the website in West Europe as a failover endpoint. If the primary endpoint becomes unavailable, then traffic will automatically be routed to the failover endpoint.
+In this section, you will add the website in East US 2 as the primary endpoint to route all the user traffic. You will then add the website in West US 2 as a failover endpoint. If the primary endpoint becomes unavailable, then traffic will automatically be routed to the failover endpoint.
 
 1. On the Azure portal home page, select **All resources**, then select on **Contoso-TMProfile** in the resources list.
 
@@ -120,7 +120,7 @@ In this section, you will add the website in the East US as the primary endpoint
    | Type                 | **Azure endpoint**                |
    | Name                 | **myPrimaryEndpoint**             |
    | Target resource type | **App Service**                   |
-   | Target resource      | **ContosoWebAppEastUS (East US)** |
+   | Target resource      | **ContosoWebAppEastUS2 (East US 2)** |
    | Priority             | **1**                             |
 
 1. Select **Add**.
@@ -130,7 +130,7 @@ In this section, you will add the website in the East US as the primary endpoint
    | **Setting**     | **Value**                                 |
    | --------------- | ----------------------------------------- |
    | Name            | **myFailoverEndpoint**                    |
-   | Target resource | **ContosoWebAppWestEurope (West Europe)** |
+   | Target resource | **ContosoWebAppWestUS2 (West US 2)** |
    | Priority        | **2**                                     |
 
 1. Setting a priority of 2 means that traffic will route to this failover endpoint if the configured primary endpoint becomes unhealthy.
