@@ -1,3 +1,4 @@
+new-azresourceGroup -Name "ContosoResourceGroup" -Location 'eastus2'
 
 $RGName = "ContosoResourceGroup"
 
